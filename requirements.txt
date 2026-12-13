@@ -1,0 +1,5 @@
+# Python 3.10-3.12, 64-bit. MediaPipe legacy APIs match HandControl.
+PySide6-Essentials==6.8.3
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
