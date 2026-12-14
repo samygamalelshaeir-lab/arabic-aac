@@ -1,6 +1,6 @@
-# بناء ملف ويندوز
+# Building the Windows file
 
-استخدم Windows x64 وPython 3.11. من مجلد المصدر على ويندوز:
+Use Windows x64 and Python 3.11. From the source folder on Windows:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -9,11 +9,19 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean ArabicAAC.spec
 ```
 
-النتيجة `dist/ArabicAAC.exe`، أو ملف العمل الناتج من خطوة `workflow_dispatch` في حال تشغيل المسار المرفق. وسم مثل `v0.2.0` يبني ثم يجهّز *مسودة* إصدار GitHub ويضيف الملفات دون نشر المسودة. لا يوجد ملف تنفيذي أو حجم أو بصمة مُقدَّرة قبل تشغيل البناء على ويندوز.
+The result is `dist/ArabicAAC.exe`, or the artifact produced by the `workflow_dispatch`
+step when the included workflow runs. A tag like `v0.2.0` builds and then prepares a
+*draft* GitHub release and adds the files without publishing the draft. There is no exe,
+size or fingerprint to quote before the build has actually run on Windows.
 
-يحافظ ملف `ArabicAAC.spec` على `mediapipe/modules` في مكانه بالنسبة إلى حزمة MediaPipe، بما فيه ملفات الرسوم `.binarypb` ونماذج `.tflite` لليد والوجه والقزحية. يجمع مجلد `assets` كاملًا (خطان وثلاث مجموعات من عشرة ملفات صوتية)، ويضع `windows_voice.ps1` داخل الحزمة. تُقرأ موارد الحزمة عبر مسار الوحدة، ويحفظ التطبيق `settings.json` بجانب ملف EXE وليس في مجلد فك الحزمة المؤقت.
+`ArabicAAC.spec` keeps `mediapipe/modules` in place relative to the MediaPipe package,
+including the `.binarypb` graph files and the `.tflite` models for the hand, the face and
+the iris. It bundles the whole `assets` folder (two fonts and three sets of ten audio
+files), and puts `windows_voice.ps1` inside the bundle. Bundled resources are read
+through the module path, and the app saves `settings.json` next to the EXE rather than in
+the temporary unpack folder.
 
-بعد البناء، شغّل اختبار EXE الذي يماثل المسار الآلي:
+After the build, run the EXE test that mirrors the automated step:
 
 ```powershell
 $exe = (Resolve-Path 'dist/ArabicAAC.exe').Path
@@ -25,4 +33,8 @@ Get-FileHash $exe -Algorithm SHA256
 (Get-Item $exe).Length
 ```
 
-يتحقق الاختبار من بدء الواجهة، ويحفظ صورة، ويفتح نموذجي اليد والوجه مع وضع القزحية، ويفحص 30 تسجيلًا مختلفًا داخل التطبيق. لا يختبر كاميرا حية أو قابلية الاستخدام أو وضوح الصوت على سماعات شخص حقيقي. بعد المرور، انقل EXE فقط إلى مجلد منفصل على جهاز دون Python، وجرّب الأصوات الثلاثة وحفظ الوضع، ثم جرّب الكاميرا ودقة التتبع هناك.
+The test checks that the interface starts, saves a picture, opens the hand and face models
+with the iris mode, and exercises 30 different recordings inside the app. It does not test
+a live camera, usability, or how clear the voice sounds on a real person's headphones.
+Once it passes, move only the EXE to a separate folder on a machine without Python, try
+the three voices and saving the mode, then try the camera and the tracking accuracy there.
