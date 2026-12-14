@@ -1,25 +1,25 @@
-# لوحة الكلام — تطبيق تواصل عربي (AAC) · الإصدار v0.2.0 (تجريبي)
+# Arabic AAC Board (v0.2.0, experimental)
 
-لوحة تواصل عربية لمن لا يستطيع الكلام. الشخص الذي لا يستطيع الكلام يختار عبارة أساسية باللهجة المصرية، ثم يؤكّد الاختيار، فينطق التطبيق العبارة بصوت مسموع. الاختيار ممكن بالفأرة، أو بحركة اليد، أو بحركة الرأس، أو بتتبّع العين.
+An Arabic augmentative and alternative communication (AAC) board for a person who cannot speak. The person selects a phrase in Egyptian Arabic, confirms the selection, and the app speaks it aloud. Selection can be controlled with a mouse, hand movement, head movement, or eye gaze.
 
-هذا الإصدار **نموذج تجريبي** للاستخدام مع شخص حقيقي تحت إشراف من يفهم حالته. ليس بديلًا عن وسيلة تواصل أخرى، ولا يطلب النجدة ولا يتصل بأحد. استخدم وسيلة بديلة خاصة في الطوارئ.
+This is an experimental build for trying with the intended person under the supervision of someone who understands their needs. It is not a replacement for another way to communicate, and it does not call anyone or request help. Keep another communication method available, especially in emergencies.
 
-## لا يوجد ملف تنفيذي (exe)
+## No executable or published release
 
-**لا يوجد في هذا المستودع ملف `ArabicAAC.exe` ولا أي ملف بناء آخر، ولم يُنشر أي إصدار أو وسم (tag).** الموجود هنا هو المصدر الكامل لـ v0.2.0 مع مسار بناء ويندوز. ملف `ArabicAAC.exe` يُنتَج فقط عند تشغيل مسار البناء على ويندوز (Windows x64)، ولم يُنتَج بعد. لذلك لا يوجد حجم ملف ولا بصمة SHA-256 يمكن ذكرها الآن.
+There is no `ArabicAAC.exe` or other built executable in this repository, and no release or tag has been published. The repository contains the v0.2.0 source and a Windows build workflow. `ArabicAAC.exe` would be produced by running that workflow on Windows x64; it has not been produced. There is no executable size or SHA-256 hash to report.
 
-## ما يتضمنه v0.2.0
+## What v0.2.0 includes
 
-- عشر عبارات أساسية باللهجة المصرية، مع ثلاثة أصوات مسجّلة (ليدا، شارون، أويدي) يمكن الاختيار بينها.
-- خمس فئات للعبارات (أكل وشرب، جسم ووجع، ناس، مكان، مشاعر)، كل فئة فيها ثماني عبارات.
-- لوحة كتابة عربية لتركيب نص حر ونطقه.
-- أربع طرق تحكم: الفأرة، اليد، الرأس، والعين.
-- حفظ الصوت المختار وطريقة التحكم في ملف `settings.json` بجانب التطبيق.
+- Ten base phrases in Egyptian Arabic, with three selectable recorded voices (Lida, Sharon, and Ouidi).
+- Five phrase categories (food and drink, body and pain, people, places, and feelings), each with eight phrases.
+- An Arabic typing board for composing and speaking free text.
+- Four control methods: mouse, hand, head, and eye gaze.
+- The selected voice and control method are saved in `settings.json` beside the app.
 
-## التشغيل على ويندوز
+## Run on Windows
 
-1. ثبّت **Python 3.11 بنسخة 64 بت**، وفُكّ ضغط المجلد كاملًا. افتح PowerShell داخل مجلد المشروع.
-2. نفّذ الأوامر التالية. تنزيل الحزم أول مرة يحتاج إلى الإنترنت. بعد ذلك، لا يحتاج التطبيق إلى الإنترنت.
+1. Install **64-bit Python 3.11**, extract the entire project folder, and open PowerShell in that folder.
+2. Run these commands. The first package installation needs internet access; after that, the app does not need internet access.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -27,65 +27,65 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-شغّل التطبيق من مجلد يمكن الكتابة فيه حتى يستطيع حفظ `settings.json`.
+Run the app from a folder where it can write `settings.json`.
 
-- **الفأرة** هي وضع البداية. حرّك المؤشر من دون نقر، واثبت على العبارة نحو نصف ثانية. ثم انقل المؤشر إلى **انطق الآن** واثبت عليه أقل من ثانية. **إلغاء** أو `Esc` يمسح الاختيار قبل النطق. ينتهي الاختيار بعد 12 ثانية إذا لم تؤكده.
-- **اليد:** اختر «اليد» أو ابدأ بـ `app.py --mode hand`. أمام الكاميرا، وجّه السبابة أو حرّك كفًا مفتوحًا.
-- **الرأس:** اختر «الرأس» أو ابدأ بـ `app.py --mode head`. اجلس أمام الكاميرا في وضع مريح عند البدء، وحرّك رأسك قليلًا لتوجيه النقطة. «ضبط المركز» يعيد تمركز المؤشر حسب موضع الأنف.
-- **العين:** اختر «العين»، واجلس في إضاءة جيدة، وثبّت رأسك، ثم انظر إلى النقاط الأربع واحدة بعد الأخرى لمعايرة. الاختيار لا يعمل قبل نجاح المعايرة.
-- لو الكاميرا لا تفتح، تأكد من إذن الكاميرا لتطبيقات سطح المكتب وأغلق أي برنامج يستخدمها. لو عندك كاميرتان جرّب `app.py --mode head --camera 1`. تقدر تجرّب الحركة **بلا كاميرا** بـ `app.py --simulate hand` أو `app.py --simulate head`. `F11` للشاشة الكاملة.
+- **Mouse:** This is the starting mode. Move the pointer without clicking and dwell over a phrase for about half a second. Then move it to **Speak now** and dwell for less than a second. **Cancel** or `Esc` clears the selection before speech. An unconfirmed selection expires after 12 seconds.
+- **Hand:** Choose Hand, or start with `app.py --mode hand`. Face the camera and point with your index finger or move an open palm.
+- **Head:** Choose Head, or start with `app.py --mode head`. Sit comfortably in front of the camera and move your head slightly to guide the point. **Recenter** recenters the pointer using the position of your nose.
+- **Eye:** Choose Eye, sit in good lighting, keep your head still, and look at the four calibration points in sequence. Selection is unavailable until calibration succeeds.
+- If the camera does not open, check desktop-app camera permission and close other apps that may be using it. If you have two cameras, try `app.py --mode head --camera 1`. You can try movement **without a camera** with `app.py --simulate hand` or `app.py --simulate head`. Press `F11` for full screen.
 
-### عبارات أكثر والكتابة
+### More phrases and typing
 
-قف فوق **حاجة تانية**، ثم فوق **تأكيد** للوصول إلى الفئات الخمس. كل فئة فيها ثماني عبارات و«اكتب» و«رجوع». في لوحة المفاتيح اختر الحرف أو المسافة أو الحذف، ثم قف فوق **تأكيد**، وبعد الانتهاء اختر **نطق النص** ثم **انطق الآن**. التنقل والحروف لا تصدر صوتًا. لا توجد اقتراحات تلقائية أو تعلّم من الاستخدام في هذا الإصدار.
+Dwell over **Something else**, then **Confirm**, to open the five categories. Each category has eight phrases, plus **Type** and **Back**. In the keyboard board, choose a letter, space, or delete, then dwell over **Confirm**. When finished, choose **Speak text**, then **Speak now**. Navigation and letters do not speak. This version has no automatic suggestions or learning from use.
 
-## الصوت
+## Speech
 
-- العبارات العشر الأساسية لها ملفات صوت طبيعية باللهجة المصرية داخل `assets/voices/`. ويندوز يشغّلها محليًا عن طريق `winsound` دون تثبيت محرك صوت إضافي.
-- لنطق عبارات الفئات أو النص المكتوب، يبحث التطبيق عن صوت عربي محلي متاح لـ `System.Speech` في ويندوز، ويفضّل المصري إذا وجده. وجود صوت عربي في «الراوي» لا يعني بالضرورة أنه متاح لهذا التطبيق. إذا لم يجد صوتًا متوافقًا، يبقى النص ظاهرًا وتظهر رسالة واضحة، ولا يستبدله بصوت من لغة أخرى. راجع «الوقت واللغة» ثم «الكلام» في إعدادات ويندوز لإضافة حزمة كلام عربية.
-- اختيار الصوت يؤثر في العبارات العشر الأساسية فقط. افتح «الإعدادات»، اختر الصوت، ثم اضغط «اسمع عايز مياه» لسماع عينة قبل الحفظ.
+- The ten base phrases have natural Egyptian Arabic audio files in `assets/voices/`. Windows plays them locally with `winsound`, without installing another speech engine.
+- For category phrases and typed text, the app looks for an available local Arabic voice for Windows `System.Speech`, preferring Egyptian Arabic if available. An Arabic voice listed in Narrator is not necessarily available to this app. If there is no compatible voice, the text remains visible and a clear message appears; the app does not substitute a voice in another language. To add an Arabic speech package, check Windows Settings under Time & language, then Speech.
+- The voice selection affects only the ten base phrases. Open Settings, choose a voice, then select **Listen: I want water** to hear a sample before saving.
 
-## أوضاع الكاميرا تجريبية
+## Experimental camera modes
 
-أوضاع **اليد** و**الرأس** و**العين** كلها تجريبية.
+The **hand**, **head**, and **eye** modes are all experimental.
 
-- **العين** تقدير من كاميرا عادية، وليس جهازًا مخصصًا لتتبّع العين. الإضاءة والنظارات وحركة الرأس قد تؤثر فيه. لم تُقَس دقته مع شخص يستخدم كاميرا لابتوب حيّة. إذا لم يكن مستقرًا، استخدم الرأس أو اليد أو الفأرة.
-- المعايرة للعين مرتبطة بالجلسة، وتُعاد عند بدء وضع العين.
+- **Eye gaze** is an estimate from an ordinary camera, not a dedicated eye tracker. Lighting, glasses, and head movement can affect it. Its accuracy has not been measured with a person using a live laptop camera. If it is unstable, use head, hand, or mouse control.
+- Eye calibration is session-specific and must be repeated when starting Eye mode.
 
-## ما تم التحقق منه وما لم يُتحقق
+## What has and has not been verified
 
-**تم التحقق منه:**
+**Verified:**
 
-- اللوحة وعملية التأكيد والإلغاء والتنقل والكتابة، من واجهة فعلية على سطح مكتب لينكس، بالفأرة وبمحاكاة اليد والرأس. الصور داخل `evidence/` من هذا التشغيل.
-- كشف اليد والأنف بمكتبة MediaPipe على صور اختبار، لا على كاميرا حيّة.
-- استخراج مواضع القزحية على صورة، والمعايرة ببيانات محاكاة.
-- تشغيل ملفات الصوت العشر على جهاز الاختبار.
-- اختبارات المنطق: `python -m unittest discover -v`. واختبار الواجهة: `python -m tests.gui_smoke --out evidence-test`.
+- The board, confirm/cancel flow, navigation, and typing were exercised in a real Linux desktop interface with a mouse and simulated hand and head input. The screenshots in `evidence/` are from that run.
+- Hand and nose detection with MediaPipe was checked on test images, not a live camera.
+- Iris positions were extracted from an image, and calibration was tested with simulated data.
+- The ten audio files played on the test machine.
+- Logic tests: `python -m unittest discover -v`. GUI smoke test: `python -m tests.gui_smoke --out evidence-test`.
 
-**لم يتم التحقق منه:**
+**Not verified:**
 
-- لم يُشغَّل التطبيق على ويندوز ولا على كاميرا لابتوب.
-- لم يُجرَّب نطق عبارات الفئات أو النص الحر بصوت ويندوز في هذه البيئة.
-- لم تُقَس دقة تتبّع العين ولا جودة التتبّع مع شخص حقيقي.
-- لم يُنتَج ملف `ArabicAAC.exe` ولم يُختبر على جهاز دون Python.
+- The app has not been run on Windows or with a laptop camera.
+- Category phrases and free text have not been tested with Windows speech in this environment.
+- Eye-tracking accuracy and tracking quality with a real person have not been measured.
+- `ArabicAAC.exe` has not been built or tested on a computer without Python.
 
-هذه الاختبارات لا تستبدل تجربة كاميرا حيّة على الجهاز المقصود، ولا تجربة الأصوات على السماعات مع الشخص نفسه. جرّب قبل الاعتماد على اللوحة، واضبط مدى الحركة ومدة الثبات حسب قدرة المستخدم.
+These tests do not replace a live camera test on the intended device or checking the audio through speakers with the intended person. Try it before relying on the board, and adjust movement range and dwell time for the user's abilities.
 
-## بناء ملف ويندوز
+## Windows build
 
-راجع `BUILD-WINDOWS.md`. مسار البناء موجود في `.github/workflows/build-exe.yml` ويُشغَّل يدويًا (workflow_dispatch). **لم يُشغَّل هذا المسار بعد، ولا يوجد ناتج بناء.** لا تنشر إصدارًا قبل مراجعة الناتج وتجربته على جهاز فعلي.
+See `BUILD-WINDOWS.md`. The build workflow is in `.github/workflows/build-exe.yml` and is started manually (`workflow_dispatch`). **It has not been run and there is no build output.** Do not publish a release before reviewing the output and testing it on a real device.
 
-## بنية المشروع
+## Project files
 
-- `app.py`: واجهة Qt العربية.
-- `board_logic.py`: العبارات والتنقل ومنطق التأكيد.
-- `inputs.py`: محوّلات المؤشر (الفأرة واليد والرأس).
-- `gaze.py`: معايرة العين.
-- `speech.py`: اختيار مصدر الصوت.
-- `preferences.py`: حفظ الإعدادات.
-- `release_check.py`: فحص ناتج البناء.
-- `assets/`: خطان عربيان وثلاث مجموعات من عشرة ملفات صوتية.
-- `evidence/`: صور من التشغيل والاختبارات.
-- `tests/`: اختبارات المنطق والواجهة.
+- `app.py`: Arabic Qt interface.
+- `board_logic.py`: phrases, navigation, and confirmation logic.
+- `inputs.py`: mouse, hand, and head pointer adapters.
+- `gaze.py`: eye calibration.
+- `speech.py`: speech-source selection.
+- `preferences.py`: saves settings.
+- `release_check.py`: checks build output.
+- `assets/`: two Arabic fonts and three sets of ten audio files.
+- `evidence/`: screenshots from running and testing the app.
+- `tests/`: logic and interface tests.
 
-منطق إحداثيات اليد وتصنيف الإيماءات من [HandControl](https://github.com/samygamalelshaeir-lab/hand-control)، الإصدار `d7107bd931ede9a95f1665336ac067efc8f03725`، بترخيص MIT المرفق في `third_party/`. التطبيق لا يحرّك مؤشر النظام بإيماءات الكاميرا. الكاميرا تُعالج على الجهاز: التطبيق لا يحفظ الصور ولا يرسلها.
+Hand-coordinate logic and gesture classification are from [HandControl](https://github.com/samygamalelshaeir-lab/hand-control), commit `d7107bd931ede9a95f1665336ac067efc8f03725`, with its MIT license included in `third_party/`. The app does not move the system pointer using camera gestures. Camera processing happens on-device; the app does not save or send camera images.
